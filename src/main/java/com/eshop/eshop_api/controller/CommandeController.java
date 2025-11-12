@@ -18,13 +18,13 @@ public class CommandeController {
         this.commandeRepository = commandeRepository;
     }
 
-    // ✅ GET all commandes
+    //  GET all commandes
     @GetMapping
     public List<Commande> getAllCommandes() {
         return commandeRepository.findAll();
     }
 
-    // ✅ GET commande by ID
+    //  GET commande by ID
     @GetMapping("/{id}")
     public ResponseEntity<Commande> getCommandeById(@PathVariable Long id) {
         Optional<Commande> commande = commandeRepository.findById(id);
@@ -32,13 +32,13 @@ public class CommandeController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // ✅ POST new commande
+    // POST new commande
     @PostMapping
     public Commande createCommande(@RequestBody Commande commande) {
         return commandeRepository.save(commande);
     }
 
-    // ✅ PUT update commande
+    //  PUT update commande
     @PutMapping("/{id}")
     public ResponseEntity<Commande> updateCommande(@PathVariable Long id, @RequestBody Commande updatedCommande) {
         return commandeRepository.findById(id)
@@ -52,7 +52,7 @@ public class CommandeController {
                 }).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // ✅ DELETE commande
+    //  DELETE commande
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCommande(@PathVariable Long id) {
         return commandeRepository.findById(id)
